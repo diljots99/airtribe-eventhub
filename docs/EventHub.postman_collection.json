@@ -25,7 +25,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/events",
+              "raw": "{{baseUrl}}/api/events/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -57,7 +57,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/events",
+              "raw": "{{baseUrl}}/api/events/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -84,7 +84,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/events",
+              "raw": "{{baseUrl}}/api/events/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -102,7 +102,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/events?status=upcoming",
+              "raw": "{{baseUrl}}/api/events/?status=upcoming",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -126,7 +126,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/events?venue=bangalore",
+              "raw": "{{baseUrl}}/api/events/?venue=bangalore",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -150,7 +150,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/events/1",
+              "raw": "{{baseUrl}}/api/events/1/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -179,7 +179,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/reservations",
+              "raw": "{{baseUrl}}/api/reservations/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -211,7 +211,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/reservations",
+              "raw": "{{baseUrl}}/api/reservations/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -238,7 +238,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/reservations/1/cancel",
+              "raw": "{{baseUrl}}/api/reservations/1/cancel/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -258,7 +258,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/reservations/1/cancel",
+              "raw": "{{baseUrl}}/api/reservations/1/cancel/",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -278,7 +278,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/reservations?event_id=1",
+              "raw": "{{baseUrl}}/api/reservations/?event_id=1",
               "host": [
                 "{{baseUrl}}"
               ],
