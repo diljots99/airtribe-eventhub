@@ -1,6 +1,7 @@
 from django.db import transaction
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from .models import Event, Reservation
@@ -35,6 +36,8 @@ class ReservationViewSet(viewsets.ModelViewSet):
         queryset = Reservation.objects.select_related('event')
         event_id = self.request.query_params.get('event_id')
         if event_id:
+            if not event_id.isdigit():
+                raise ValidationError({'event_id': 'Must be a number.'})
             queryset = queryset.filter(event_id=event_id)
         return queryset
 

@@ -110,3 +110,6 @@ class EventHubTests(TestCase):
         self.client.delete(f'/api/reservations/{rid}/')
         self.event.refresh_from_db()
         self.assertEqual(self.event.available_seats, 3)
+
+    def test_bad_event_id_filter_returns_400(self):
+        self.assertEqual(self.client.get('/api/reservations/?event_id=abc').status_code, 400)
