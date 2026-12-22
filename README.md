@@ -93,6 +93,18 @@ For the same reason, editing a reservation cannot change its event or seat count
 
 `docs/EventHub.postman_collection.json` has the requests in order: create an event, reserve, overbook, cancel and the filters. Run them top to bottom on a fresh database. Screenshots of the three required responses are in `docs/`.
 
+**Reserve 2 seats (201)**
+
+![Reserve 201](docs/reserve-201.jpg)
+
+**Overbook (400)**
+
+![Overbook 400](docs/overbook-400.jpg)
+
+**Cancel (200)**
+
+![Cancel 200](docs/cancel-200.jpg)
+
 ## Project structure
 
 ```
