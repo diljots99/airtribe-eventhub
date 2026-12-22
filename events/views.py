@@ -7,6 +7,13 @@ from .models import Event, Reservation
 from .serializers import EventSerializer, ReservationSerializer
 
 
+def release_seats(reservation):
+    # Call inside transaction.atomic(): locks the event row while adding the seats back.
+    event = Event.objects.select_for_update().get(pk=reservation.event_id)
+    event.available_seats += reservation.seats_reserved
+    event.save(update_fields=['available_seats'])
+
+
 class EventViewSet(viewsets.ModelViewSet):
     serializer_class = EventSerializer
 
@@ -31,6 +38,14 @@ class ReservationViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(event_id=event_id)
         return queryset
 
+    def perform_destroy(self, instance):
+        # Deleting a confirmed reservation gives its seats back, like cancel does.
+        with transaction.atomic():
+            reservation = Reservation.objects.select_for_update().get(pk=instance.pk)
+            if reservation.status == 'confirmed':
+                release_seats(reservation)
+            reservation.delete()
+
     # detail=True gives the URL /reservations/{id}/cancel/
     @action(detail=True, methods=['post'])
     def cancel(self, request, pk=None):
@@ -40,9 +55,7 @@ class ReservationViewSet(viewsets.ModelViewSet):
             reservation = Reservation.objects.select_for_update().get(pk=reservation.pk)
             if reservation.status == 'cancelled':
                 return Response({'error': 'Already cancelled.'}, status=400)
-            event = Event.objects.select_for_update().get(pk=reservation.event_id)
-            event.available_seats += reservation.seats_reserved
-            event.save(update_fields=['available_seats'])
+            release_seats(reservation)
             reservation.status = 'cancelled'
             reservation.save(update_fields=['status'])
         return Response(self.get_serializer(reservation).data)

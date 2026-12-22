@@ -49,7 +49,7 @@ All requests and responses are JSON. Validation errors come back as `400 Bad Req
 | POST | `/api/reservations/` | Reserves seats and takes them off the event's `available_seats`. Returns `201 Created`. Fails with `400` if fewer than 1 seat is asked for, the event is completed or cancelled, or there are not enough seats left. |
 | GET | `/api/reservations/{id}/` | Shows one reservation. |
 | PUT / PATCH | `/api/reservations/{id}/` | Updates the attendee's name or email. The event and seat count cannot be changed this way; cancel and book again instead. |
-| DELETE | `/api/reservations/{id}/` | Deletes a reservation record. Use cancel to give seats back. |
+| DELETE | `/api/reservations/{id}/` | Deletes a reservation. If it was still confirmed, its seats go back to the event. Returns `204 No Content`. |
 | POST | `/api/reservations/{id}/cancel/` | Cancels a reservation and gives its seats back to the event. No body needed. Cancelling twice returns `400` with `{"error": "Already cancelled."}`. |
 
 ### Example
@@ -87,7 +87,7 @@ The brief deducts seats inside the serializer's `create()` and leaves race condi
 
 The trade-off: requests for the same event queue up for a moment. Requests for different events do not block each other. SQLite locks the whole database on writes, so the row lock matters most on PostgreSQL or MySQL, but the code is the same either way.
 
-For the same reason, editing a reservation cannot change its event or seat count. Seats only move through `create` and `cancel`, so `available_seats` always matches the confirmed reservations.
+For the same reason, editing a reservation cannot change its event or seat count. Seats only move through create, cancel and delete, so `available_seats` always matches the confirmed reservations.
 
 ## Postman
 

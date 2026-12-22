@@ -98,3 +98,15 @@ class EventHubTests(TestCase):
         with self.assertLogs('events.middleware', level='INFO') as logs:
             self.client.get('/api/events/')
         self.assertRegex(logs.output[0], r'GET /api/events/ - 200 - \d+\.\d{2}s')
+
+    def test_delete_confirmed_reservation_restores_seats(self):
+        rid = self.reserve(2).data['id']
+        self.assertEqual(self.client.delete(f'/api/reservations/{rid}/').status_code, 204)
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.available_seats, 3)
+        # A cancelled reservation already gave its seats back.
+        rid = self.reserve(1).data['id']
+        self.client.post(f'/api/reservations/{rid}/cancel/')
+        self.client.delete(f'/api/reservations/{rid}/')
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.available_seats, 3)
