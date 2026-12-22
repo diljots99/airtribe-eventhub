@@ -22,7 +22,7 @@ Run the tests:
 python manage.py test events
 ```
 
-10 tests cover every item on the brief's testing checklist: creating and filtering events, reserving, overbooking, cancelling, filtering reservations and the request log.
+13 tests cover every item on the brief's testing checklist (creating and filtering events, reserving, overbooking, cancelling, filtering reservations and the request log) plus the edge cases around editing and deleting.
 
 ## Endpoints
 
