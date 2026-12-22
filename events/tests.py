@@ -113,3 +113,12 @@ class EventHubTests(TestCase):
 
     def test_bad_event_id_filter_returns_400(self):
         self.assertEqual(self.client.get('/api/reservations/?event_id=abc').status_code, 400)
+
+    def test_event_edit_cannot_free_booked_seats(self):
+        self.reserve(2)
+        url = f'/api/events/{self.event.id}/'
+        self.assertEqual(self.client.patch(url, {'available_seats': 3}, format='json').status_code, 400)
+        self.assertEqual(self.client.patch(url, {'total_seats': 2}, format='json').status_code, 400)
+        # Adding seats to the event is fine.
+        r = self.client.patch(url, {'total_seats': 5, 'available_seats': 3}, format='json')
+        self.assertEqual(r.status_code, 200)

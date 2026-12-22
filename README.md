@@ -37,7 +37,7 @@ All requests and responses are JSON. Validation errors come back as `400 Bad Req
 | GET | `/api/events/?venue=bangalore` | Lists events whose venue contains the text, ignoring case. Both filters can be used together. |
 | POST | `/api/events/` | Creates an event. `available_seats` cannot be more than `total_seats`. |
 | GET | `/api/events/{id}/` | Shows one event. |
-| PUT / PATCH | `/api/events/{id}/` | Updates an event. The seat check also applies to a PATCH that sends only one of the two seat fields. |
+| PUT / PATCH | `/api/events/{id}/` | Updates an event. The seat check also applies to a PATCH that sends only one of the two seat fields, and `available_seats` plus the seats already reserved cannot exceed `total_seats`. |
 | DELETE | `/api/events/{id}/` | Deletes an event and its reservations. |
 
 ### Reservations

@@ -1,4 +1,5 @@
 from django.db import transaction
+from django.db.models import Sum
 from rest_framework import serializers
 
 from .models import Event, Reservation
@@ -21,6 +22,15 @@ class EventSerializer(serializers.ModelSerializer):
         available = data.get('available_seats', getattr(self.instance, 'available_seats', 0))
         if available > total:
             raise serializers.ValidationError('available_seats cannot exceed total_seats.')
+        if self.instance is not None:
+            # Seats held by confirmed reservations cannot be handed out again.
+            booked = self.instance.reservations.filter(status='confirmed').aggregate(
+                n=Sum('seats_reserved'))['n'] or 0
+            if available + booked > total:
+                raise serializers.ValidationError(
+                    f'available_seats plus the {booked} seat(s) already reserved '
+                    f'cannot exceed total_seats.'
+                )
         return data
 
 
